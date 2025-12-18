@@ -3,29 +3,7 @@ import { TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { useMapStore } from '../../stores/mapStore';
 import { plants } from '../../data/plantsData';
-import { mapLayers } from '../../utils/mapUtils';
 import { useMapContext } from '../../contexts/MapContext';
-
-// 组件：动态更新地图图层
-export function MapLayerUpdater() {
-  const map = useMap();
-  const { currentLayer } = useMapStore();
-
-  useEffect(() => {
-    // 移除所有图层
-    map.eachLayer((layer) => {
-      if (layer instanceof L.TileLayer) {
-        map.removeLayer(layer);
-      }
-    });
-
-    // 添加新图层
-    const newLayer = mapLayers[currentLayer];
-    newLayer.addTo(map);
-  }, [map, currentLayer]);
-
-  return null;
-}
 
 // 初始图层组件
 export function InitialTileLayer() {
@@ -100,4 +78,3 @@ export function PlantMarkers() {
     </>
   );
 }
-

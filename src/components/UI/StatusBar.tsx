@@ -1,32 +1,7 @@
-import { useState, useEffect, useRef } from 'react';
-
-// 全局状态管理
-let statusBarRef: ((text: string | null) => void) | null = null;
-
-export function showStatus(text: string) {
-  if (statusBarRef) {
-    statusBarRef(text);
-  }
-}
-
-export function hideStatus() {
-  if (statusBarRef) {
-    statusBarRef(null);
-  }
-}
+import { useUIStore } from '../../stores/uiStore';
 
 export default function StatusBar() {
-  const [statusText, setStatusText] = useState<string | null>(null);
-  const statusBarRefRef = useRef<((text: string | null) => void) | null>(null);
-
-  useEffect(() => {
-    statusBarRefRef.current = setStatusText;
-    statusBarRef = setStatusText;
-    return () => {
-      statusBarRef = null;
-      statusBarRefRef.current = null;
-    };
-  }, []);
+  const { statusText } = useUIStore();
 
   if (!statusText) return null;
 
@@ -39,4 +14,3 @@ export default function StatusBar() {
     </div>
   );
 }
-

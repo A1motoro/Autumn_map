@@ -15,6 +15,7 @@ const MapContext = createContext<MapContextType>({
   setRoutingControl: () => {},
 });
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useMapContext = () => useContext(MapContext);
 
 export function MapProvider({ children }: { children: ReactNode }) {
@@ -35,4 +36,3 @@ export function MapProvider({ children }: { children: ReactNode }) {
     </MapContext.Provider>
   );
 }
-
