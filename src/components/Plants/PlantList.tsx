@@ -3,12 +3,13 @@ import PlantCard from './PlantCard';
 import { useMapStore } from '../../stores/mapStore';
 import { useMapContext } from '../../contexts/MapContext';
 import { FALLBACK_START } from '../../data/plantsData';
-import { showStatus, hideStatus } from '../UI/StatusBar';
+import { useUIStore } from '../../stores/uiStore';
 import L from 'leaflet';
 
 export default function PlantList() {
   const { isSidebarOpen } = useMapStore();
   const { map, routingControl } = useMapContext();
+  const { showStatus, hideStatus } = useUIStore();
 
   const handleViewLocation = (id: string) => {
     const plant = plants.find((p) => p.id === id);
@@ -70,7 +71,7 @@ export default function PlantList() {
     const bounds = L.latLngBounds([startPoint, plant.coords]);
     map.fitBounds(bounds, { padding: [100, 100] });
 
-    if (!document.getElementById('status-bar')?.innerText.includes('南门')) {
+    if (!useUIStore.getState().statusText?.includes('南门')) {
       hideStatus();
     }
   };
@@ -94,4 +95,3 @@ export default function PlantList() {
     </aside>
   );
 }
-
